@@ -21,7 +21,6 @@ The system allows sellers to list products for sale and buyers to place bids on 
 * Apache Tomcat Server
 * NetBeans IDE
 
-
 ## How to Run the Project
 
 1. Install **NetBeans IDE**.
