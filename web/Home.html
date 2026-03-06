@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Online Bidding System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #005950;
+            color: white;
+            margin: 0;
+        }
+
+        .topbar {
+            background-color: #00332b;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar .logo-title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .sub-header {
+            font-size: 14px;
+            color: #ccc;
+            margin-top: 4px;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #004d40;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        .navbar a:hover {
+            background-color: #004d40;
+            color: white;
+        }
+
+        .search-bar {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+        }
+
+        .search-bar input[type="text"] {
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: none;
+            width: 180px;
+        }
+
+        .search-bar button {
+            padding: 6px 12px;
+            background-color: #26a69a;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .main {
+            text-align: center;
+            background-color: white;
+            color: black;
+            padding: 20px;
+        }
+
+        .slider-container {
+            position: relative;
+            max-width: 100%;
+            margin: auto;
+        }
+
+        .slider-container::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 800px;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 20%, rgba(0, 0, 0, 0) 70%);
+            pointer-events: none;
+        }
+
+        .slider-image {
+            width: 100%;
+            height: 800px;
+            object-fit: cover;
+            display: none;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            box-shadow: 0px 0px 30px 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .slider-image:hover {
+            transform: scale(1.01);
+            box-shadow: 0px 0px 40px 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .button-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px;
+        }
+
+        .button-item img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .button-item img:hover {
+            transform: scale(1.2);
+        }
+
+        .btn {
+            background-color: #00796B;
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #004d40;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body onload="startSlider()">
+
+    <div class="topbar">
+        <div>
+            <div class="logo-title">EASE TO SELL</div>
+            <div class="sub-header">A complete solution for managing online auctions, selling products and bids</div>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search Here">
+            <button>Search</button>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <a href="Home.html">🏡 HOME</a>
+        <a href="about.jsp">ℹ ABOUT US</a>
+        <a href="AllProduct1.jsp">📦 ALL PRODUCTS</a>
+        <a href="register.jsp">📝 REGISTER</a>
+        <a href="login.jsp">🔐 LOGIN</a>
+        <a href="contact_us.jsp">📱 CONTACT US</a>
+        <a href="report_product.jsp">📊 REPORT</a>
+    </div>
+
+    <div class="main">
+        <div class="slider-container">
+            <img src="auction1.jpg" id="slider1" class="slider-image" />
+            <img src="auction2.jpg" id="slider2" class="slider-image" />
+            <img src="auction3.jpg" id="slider3" class="slider-image" />
+        </div>
+
+        <div class="buttons-container">
+            <div class="button-item">
+                <img src="auction.jpg" alt="Auction Icon">
+                <a href="AllProduct1.jsp" class="btn">Browse Auctions</a>
+            </div>
+            <div class="button-item">
+                <img src="register.jpg" alt="Register Icon">
+                <a href="register.jsp" class="btn">Register Now</a>
+            </div>
+            <div class="button-item">
+                <img src="login.jpg" alt="Login Icon">
+                <a href="login.jsp" class="btn">Login</a>
+            </div>
+            <div class="button-item">
+                <img src="report.jpg" alt="Report Icon">
+                <a href="report_product.jsp" class="btn">Report Product</a>
+            </div>
+<!--            <div class="button-item">
+                <img src="reports.jpg" alt="Reports Icon">
+                <a href="reports.jsp" class="btn">View Reports</a>
+            </div>-->
+        </div>
+    </div>
+
+    <script>
+        var currentSlide = 1;
+        function startSlider() {
+            for (var i = 1; i <= 3; i++) {
+                document.getElementById('slider' + i).style.display = 'none';
+            }
+            document.getElementById('slider' + currentSlide).style.display = 'block';
+            currentSlide = (currentSlide % 3) + 1;
+            setTimeout(startSlider, 3000); // changed to 3000ms = 3 sec
+        }
+    </script>
+
+</body>
+
+</html>

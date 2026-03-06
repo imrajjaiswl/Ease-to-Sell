@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+
+    <!-- Existing Servlets -->
+    <servlet>
+        <servlet-name>BidServlet</servlet-name>
+        <servlet-class>BidServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>BidStatusServlet</servlet-name>
+        <servlet-class>BidStatusServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>LogoutServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>UpdateProduct</servlet-name>
+        <servlet-class>UpdateProduct</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>add_product</servlet-name>
+        <servlet-class>add_product</servlet-class>
+    </servlet>
+
+    <!-- ✅ NEW: report_product.jsp registered as servlet with multipart config -->
+    <servlet>
+        <servlet-name>reportProduct</servlet-name>
+        <jsp-file>/report_product.jsp</jsp-file>
+        <multipart-config>
+            <max-file-size>10485760</max-file-size>         <!-- 10 MB -->
+            <max-request-size>20971520</max-request-size>   <!-- 20 MB -->
+            <file-size-threshold>1048576</file-size-threshold> <!-- 1 MB -->
+        </multipart-config>
+    </servlet>
+
+    <!-- Servlet Mappings -->
+    <servlet-mapping>
+        <servlet-name>BidServlet</servlet-name>
+        <url-pattern>/BidServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>BidStatusServlet</servlet-name>
+        <url-pattern>/BidStatusServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/LogoutServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UpdateProduct</servlet-name>
+        <url-pattern>/UpdateProduct</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>add_product</servlet-name>
+        <url-pattern>/add_product</url-pattern>
+    </servlet-mapping>
+
+    <!-- ✅ NEW: Map report_product.jsp -->
+    <servlet-mapping>
+        <servlet-name>reportProduct</servlet-name>
+        <url-pattern>/report_product.jsp</url-pattern>
+    </servlet-mapping>
+
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
